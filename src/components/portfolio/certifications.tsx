@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { SectionHeader } from "./section-header";
-import { certifications, profile } from "@/lib/portfolio-data";
+import { certifications, certIssuers, countWord, profile } from "@/lib/portfolio-data";
 
 export function Certifications() {
   return (
@@ -12,10 +12,10 @@ export function Certifications() {
           index="06"
           label="Diplômes"
           title="Certifications"
-          description="Quatre certifications officielles — Google, Meta, HubSpot — dans le marketing digital et l'analytics."
+          description={`${countWord(certifications.length)} certifications officielles — ${certIssuers} — en marketing digital, publicité et analytics.`}
         />
 
-        <div className="grid grid-cols-12 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 md:gap-6">
           {certifications.map((cert, i) => (
             <motion.div
               key={cert.name}
@@ -27,7 +27,7 @@ export function Certifications() {
                 delay: i * 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="group col-span-12 sm:col-span-6 lg:col-span-3 relative p-6 md:p-8 border border-border hover:border-foreground transition-colors duration-300 flex flex-col justify-between min-h-[220px]"
+              className="group relative p-6 md:p-8 border border-border hover:border-foreground transition-colors duration-300 flex flex-col justify-between min-h-[220px]"
             >
               <div className="flex items-start justify-between">
                 <span className="font-mono text-xs text-swiss-red">

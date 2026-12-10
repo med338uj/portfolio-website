@@ -27,10 +27,10 @@ export function About() {
           className="col-span-12 md:col-span-8"
         >
           <p className="font-display text-2xl md:text-3xl lg:text-4xl leading-[1.2] tracking-tight font-medium">
-            {profile.intro.split(".").slice(0, 2).join(".")}.
+            {profile.bioLead}
           </p>
           <p className="mt-8 text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl">
-            {profile.intro.split(".").slice(2).join(".").trim()}.
+            {profile.bioMore}
           </p>
         </motion.div>
 
@@ -60,6 +60,17 @@ export function About() {
                 className="link-underline font-mono text-sm hover:text-swiss-red transition-colors break-all"
               >
                 {profile.email}
+              </a>
+            </div>
+            <div>
+              <div className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1">
+                Téléphone
+              </div>
+              <a
+                href={profile.phoneHref}
+                className="link-underline font-mono text-sm hover:text-swiss-red transition-colors"
+              >
+                {profile.phone}
               </a>
             </div>
             <div>

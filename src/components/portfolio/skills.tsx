@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { SectionHeader } from "./section-header";
-import { skills, tools, qualities } from "@/lib/portfolio-data";
+import { skills, tools, qualities, countWord } from "@/lib/portfolio-data";
 
 export function Skills() {
   // Duplicate tools for seamless marquee
@@ -15,7 +15,7 @@ export function Skills() {
           index="04"
           label="Savoir-faire"
           title="Compétences"
-          description="Six disciplines, treize outils, une approche orientée résultats."
+          description={`${countWord(skills.length)} disciplines, ${tools.length} outils, une approche orientée résultats.`}
         />
 
         {/* Skills grid */}

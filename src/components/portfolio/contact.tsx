@@ -73,6 +73,16 @@ export function Contact() {
               </svg>
             </motion.span>
           </a>
+
+          <div className="mt-10 font-mono text-[10px] uppercase tracking-wider text-background/50 mb-3">
+            Téléphone
+          </div>
+          <a
+            href={profile.phoneHref}
+            className="font-display text-2xl md:text-4xl font-bold tracking-tight hover:text-swiss-red transition-colors"
+          >
+            {profile.phone}
+          </a>
         </motion.div>
 
         {/* Meta grid */}

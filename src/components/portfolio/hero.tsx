@@ -81,7 +81,7 @@ export function Hero() {
           <span className="font-mono text-xs text-swiss-red mt-1">[01]</span>
           <div className="font-mono text-xs uppercase tracking-wider text-muted-foreground leading-relaxed">
             <div>Portfolio</div>
-            <div>2020 — 2026</div>
+            <div>{profile.portfolioPeriod}</div>
           </div>
         </div>
         <div className="col-span-12 md:col-span-6 md:col-start-4">
@@ -104,7 +104,10 @@ export function Hero() {
       <div className="mx-auto max-w-[1600px] w-full px-6 lg:px-10 grid grid-cols-12 gap-4 flex-1 items-end">
         {/* Left: big kinetic name */}
         <div className="col-span-12 md:col-span-7 lg:col-span-8 pb-8 md:pb-10">
-          <motion.h1
+          {/* Only the name is the page heading; the visual title below is
+              decorative (aria-hidden) and hosts the interactive dot. */}
+          <h1 className="sr-only">{profile.name}</h1>
+          <motion.div
             variants={container}
             initial="hidden"
             animate="show"
@@ -112,16 +115,29 @@ export function Hero() {
           >
             <span className="block overflow-hidden">
               <motion.span variants={wordVariant} className="block">
-                Mohamed
+                <span aria-hidden="true">{profile.firstName}</span>
               </motion.span>
             </span>
             <span className="block overflow-hidden">
               <motion.span variants={wordVariant} className="block">
-                Bakkouri
+                <span aria-hidden="true">{profile.lastName}</span>
                 <PhysicsDot />
               </motion.span>
             </span>
-          </motion.h1>
+          </motion.div>
+          <motion.div
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 1.6 }}
+            className="mt-4 hidden sm:flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground select-none"
+          >
+            <span className="w-1.5 h-1.5 bg-swiss-red rounded-full" />
+            Cliquer pour jouer
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+          </motion.div>
         </div>
 
         {/* Right: portrait with Swiss framing */}
@@ -197,7 +213,7 @@ export function Hero() {
       >
         <div className="col-span-12 md:col-span-5">
           <p className="text-sm text-muted-foreground max-w-xs leading-relaxed">
-            {profile.intro.split(".")[0]}.
+            {profile.headline}.
           </p>
         </div>
         <div className="col-span-6 md:col-span-3 md:col-start-9">

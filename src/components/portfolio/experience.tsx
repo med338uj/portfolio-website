@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { SectionHeader } from "./section-header";
-import { experiences } from "@/lib/portfolio-data";
+import { experiences, countWord } from "@/lib/portfolio-data";
 
 export function Experience() {
   return (
@@ -16,7 +16,7 @@ export function Experience() {
           index="03"
           label="Parcours"
           title="Expérience"
-          description="Trois missions récentes, chacune avec un objectif mesurable."
+          description={`${countWord(experiences.length)} missions récentes, du SEO au retail, chacune avec un objectif concret.`}
         />
 
         <div className="space-y-0">
