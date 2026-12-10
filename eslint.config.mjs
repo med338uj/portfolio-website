@@ -44,6 +44,10 @@ const eslintConfig = [...nextCoreWebVitals, ...nextTypescript, {
     "no-useless-escape": "off",
   },
 }, {
+  // Vendored shadcn/ui primitives and hooks: keep them as generated.
+  files: ["src/components/ui/**", "src/hooks/**"],
+  rules: { "react-hooks/set-state-in-effect": "off" },
+}, {
   ignores: ["node_modules/**", ".next/**", "out/**", "build/**", "next-env.d.ts", "examples/**", "skills"]
 }];
 
