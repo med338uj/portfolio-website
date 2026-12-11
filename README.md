@@ -30,5 +30,6 @@ Le SEO est géré dans `src/app/layout.tsx` (métadonnées, Open Graph, JSON-LD)
 
 ## Déploiement
 
-Le site est déployé sur [Vercel](https://vercel.com) : chaque push sur la
-branche de production déclenche un nouveau déploiement.
+Chaque push sur `main` est déployé automatiquement en production sur
+[Vercel](https://vercel.com) (projet `portfolio-website`, https://www.bakkouri.me).
+Les autres branches produisent un déploiement d'aperçu (preview).
